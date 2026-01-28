@@ -1,0 +1,56 @@
+main.py
+# Friends data stored in dictionary
+friends = {
+    "salam": {
+        "name": "Malik Abdul Salam",
+        "department": "AI",
+        "semester": 1,
+        "roll_no": "BSAI023R25P34",
+        "city": "Dajal",
+        "social": "TikTok: @maharabdulsalam0791"
+    },
+    "mohsin": {
+        "name": "Mohsin Ali",
+        "department": "AI",
+        "semester": 1,
+        "roll_no": "BSAI023R25P36",
+        "city": "Kot Addu",
+        "social": "N/A"
+    },
+    "ali": {
+        "name": "Ali Baloch",
+        "department": "AI",
+        "semester": 1,
+        "roll_no": "BSAI023R25P13",
+        "city": "Kot Addu",
+        "social": "Instagram: uspfunfactory"
+    },
+    "aitazaz": {
+        "name": "Aitazaz ul Hassan",
+        "department": "AI",
+        "semester": 1,
+        "roll_no": "BSAI023R25P35",
+        "city": "N/A",
+        "social": "N/A"
+    }
+}
+
+# Take input from user
+search = input("Pehla naam ya roll number ke last 2 digits likhein: ").lower()
+
+found = False
+
+for key, data in friends.items():
+    if search == key or search == data["roll_no"][-2:]:
+        print("\n--- Student Detail ---")
+        print("Name:", data["name"])
+        print("Department:", data["department"])
+        print("Semester:", data["semester"])
+        print("Roll Number:", data["roll_no"])
+        print("City:", data["city"])
+        print("Social Account:", data["social"])
+        found = True
+        break
+
+if not found:
+    print("❌ Koi record nahi mila")
